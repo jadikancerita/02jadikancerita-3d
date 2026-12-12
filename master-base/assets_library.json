@@ -1,0 +1,19 @@
+{
+  "version": "1.0-hybrid",
+  "engine_base": "AAPE-ATM-v2.1",
+  "viewport": { "width": 540, "height": 960, "aspect": "9:16", "fps": 30 },
+  "default_theme": "hybrid_ink_shaded",
+  "themes": {
+    "hybrid_ink_shaded": { "shaded": true, "inkEdges": true, "overshoot": true, "softShadow": true },
+    "ink": { "shaded": false, "inkEdges": true, "overshoot": true, "paperBg": "#f3eee4" },
+    "shaded": { "shaded": true, "inkEdges": false, "softShadow": true },
+    "blueprint": { "shaded": false, "inkEdges": true, "nightGlow": true, "bg": "#091526" }
+  },
+  "lighting_phases": {
+    "pagi": { "label": "06:30 PAGI", "theme": "hybrid_ink_shaded", "sky": "#efe7d6", "sunIntensity": 1.15, "rain": false, "glowNight": false },
+    "siang": { "label": "12:30 SIANG", "theme": "hybrid_ink_shaded", "sky": "#e6dfd3", "sunIntensity": 1.35, "rain": false, "glowNight": false },
+    "sore": { "label": "17:30 SORE", "theme": "hybrid_ink_shaded", "sky": "#cbd5e1", "sunIntensity": 0.78, "rain": true, "glowNight": true },
+    "malam_lampu": { "label": "21:00 MALAM", "theme": "hybrid_ink_shaded", "sky": "#0b192c", "sunIntensity": 0.35, "rain": false, "glowNight": true }
+  },
+  "modes": ["story", "hayalan", "budget", "custom"]
+}
