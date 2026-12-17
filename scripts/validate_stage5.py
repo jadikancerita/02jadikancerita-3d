@@ -101,7 +101,8 @@ worker = (ROOT / "worker.js").read_text("utf-8")
 for ek in ("TELEGRAM_BOT_TOKEN", "WEBHOOK_SECRET", "GITHUB_PAT", "GITHUB_REPO", "ALLOWED_CHAT_IDS"):
     check(f"env.{ek}" in worker, f"worker.js punya env.{ek}", f"worker.js kurang env.{ek}")
 bundle = (ROOT / "repo_bundle.md").read_text("utf-8")
-check("## 02jadikancerita-3d/repo_bundle.md" not in bundle and "## 02jadikancerita-3d/runner.sh" not in bundle, "repo_bundle.md bebas rekursi/runner", "repo_bundle.md memuat diri sendiri/runner.sh")
+b_lines = {ln.strip() for ln in bundle.splitlines()}
+check("## 02jadikancerita-3d/repo_bundle.md" not in b_lines and "## 02jadikancerita-3d/runner.sh" not in b_lines, "repo_bundle.md bebas rekursi/runner", "repo_bundle.md memuat diri sendiri/runner.sh")
 
 if ".ink-mode.night-ui" not in idx_html: warns.append("Kontras Ink+Malam: .ink-mode.night-ui belum di-override di index.html (teks putih/kuning di atas krem #f3eee4 pada babak 4-5).")
 if "sg.narration.trim()" in idx_js: warns.append("JSON Kustom: sg.narration.trim() belum memakai fallback (sg.narration || '').")

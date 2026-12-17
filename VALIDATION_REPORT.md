@@ -1,13 +1,9 @@
 # VALIDATION REPORT — TAHAP 5 (`02jadikancerita-3d`)
 
-- **PASS:** 62 | **WARN:** 6 | **FAIL:** 0
+- **PASS:** 62 | **WARN:** 2 | **FAIL:** 0
 - **Uji Chrome Android:** Belum dijalankan (dijadwalkan di Tahap 6).
 
 ## Peringatan Audit (Tindak Lanjut Tahap 7)
-- Kontras Ink+Malam: .ink-mode.night-ui belum di-override di index.html (teks putih/kuning di atas krem #f3eee4 pada babak 4-5).
-- JSON Kustom: sg.narration.trim() belum memakai fallback (sg.narration || '').
-- Memori WebGL: disposeTree() belum melepas sMat/iMat/bMat tidak aktif di userData.
-- Performa Android: innerHTML subtitle/pin ditulis tiap frame; pantau FPS saat uji Chrome Android.
 - Worker /vo: memerlukan branch 'state' saat pipeline diaktifkan nanti.
 - Arsip reference/Unified_AAPE_v2.1.html tanpa listener resize & toggle .act tema (index.html sudah ada).
 

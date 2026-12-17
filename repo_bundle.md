@@ -1,6 +1,6 @@
 # REPO BUNDLE — 02jadikancerita-3d
 
-Total berkas terindeks: **13** (dihasilkan otomatis oleh `scripts/build_bundle.py`).
+Total berkas terindeks: **14** (dihasilkan otomatis oleh `scripts/build_bundle.py`).
 
 ## 02jadikancerita-3d/.gitignore
 
@@ -11,6 +11,24 @@ __pycache__/
 .DS_Store
 workspace/
 episodes/
+```
+
+## 02jadikancerita-3d/BASELINE_LOCK.md
+
+```
+# BASELINE LOCK — PROTOTIPE `02jadikancerita-3d` (TAHAP 7)
+
+- **Status:** Baseline prototipe mandiri 9 aspek dikunci (tag Git: `proto-baseline-v1`).
+- **Dasar sebelum Tahap 7:** `36eb2c1`
+- **Validasi statis (`VALIDATION_REPORT.md`):** **PASS:** 62 | **WARN:** 2 | **FAIL:** 0
+- **Uji Chrome Android:** Belum terkonfirmasi (langsung masuk Tahap 7 atas pilihan pengguna).
+- **Perbaikan diterapkan (`index.html` & `master-base/index.html`):**
+  1. Override CSS `.ink-mode.night-ui` agar judul/kicker kontras gelap di atas krem `#f3eee4` pada babak 4–5.
+  2. Fallback `String(sg.narration || "").trim()` agar JSON kustom tanpa `narration` tidak error.
+  3. `disposeTree()` melepas `sMat`, `iMat`, dan `bMat` di `userData` tanpa double-dispose.
+  4. Cache elemen DOM dan string `innerHTML` untuk subtitle, rekap, dan pin SVG/HTML di `loop()`.
+- **Ditunda (di luar baseline prototipe):** `worker.js` branch `state` dan arsip `reference/Unified_AAPE_v2.1.html`.
+- **Batasan aktif:** Tanpa `.github/workflows` dan tanpa menyentuh repositori lain di luar `02jadikancerita-3d`.
 ```
 
 ## 02jadikancerita-3d/MASTER_INSTRUCTION.md
@@ -40,14 +58,10 @@ episodes/
 ```
 # VALIDATION REPORT — TAHAP 5 (`02jadikancerita-3d`)
 
-- **PASS:** 62 | **WARN:** 6 | **FAIL:** 0
+- **PASS:** 62 | **WARN:** 2 | **FAIL:** 0
 - **Uji Chrome Android:** Belum dijalankan (dijadwalkan di Tahap 6).
 
 ## Peringatan Audit (Tindak Lanjut Tahap 7)
-- Kontras Ink+Malam: .ink-mode.night-ui belum di-override di index.html (teks putih/kuning di atas krem #f3eee4 pada babak 4-5).
-- JSON Kustom: sg.narration.trim() belum memakai fallback (sg.narration || '').
-- Memori WebGL: disposeTree() belum melepas sMat/iMat/bMat tidak aktif di userData.
-- Performa Android: innerHTML subtitle/pin ditulis tiap frame; pantau FPS saat uji Chrome Android.
 - Worker /vo: memerlukan branch 'state' saat pipeline diaktifkan nanti.
 - Arsip reference/Unified_AAPE_v2.1.html tanpa listener resize & toggle .act tema (index.html sudah ada).
 
@@ -151,6 +165,7 @@ episodes/
     .atm-headline { font: 900 16.5px/1.15 system-ui, sans-serif; color: #181614; margin-top: 2px; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .atm-subspec { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 700; background: rgba(255,252,247,0.92); color: #1d1b19; border: 1.5px solid #1d1b19; }
     .night-ui .atm-kicker { color: #facc15; } .night-ui .atm-headline { color: #f8fafc; text-shadow: 0 1px 4px rgba(0,0,0,0.65); }
+    .ink-mode.night-ui .atm-kicker { color: #b84422; } .ink-mode.night-ui .atm-headline { color: #181614; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .blueprint-mode .atm-kicker { color: #38bdf8; } .blueprint-mode .atm-headline { color: #f0f9ff; text-shadow: none; }
     .blueprint-mode .atm-subspec { background: rgba(11,25,44,0.92); color: #e0f2fe; border-color: #38bdf8; }
     .atm-status-wrap { position: absolute; top: 14px; right: 12px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
@@ -364,7 +379,16 @@ episodes/
     raw.dispose(); const ext = new THREE.BufferGeometry(); ext.setAttribute("position", new THREE.BufferAttribute(out, 3));
     return new THREE.LineSegments(ext, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.78 }));
   }
-  function disposeTree(grp) { grp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => mt.dispose()); } }); }
+  function disposeTree(grp) {
+    const disposed = new Set();
+    grp.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { if (mt && !disposed.has(mt)) { disposed.add(mt); mt.dispose(); } }); }
+      if (o.userData && o.userData.sMat && !disposed.has(o.userData.sMat)) { disposed.add(o.userData.sMat); o.userData.sMat.dispose(); }
+      if (o.userData && o.userData.iMat && !disposed.has(o.userData.iMat)) { disposed.add(o.userData.iMat); o.userData.iMat.dispose(); }
+      if (o.userData && o.userData.bMat && !disposed.has(o.userData.bMat)) { disposed.add(o.userData.bMat); o.userData.bMat.dispose(); }
+    });
+  }
   function buildObjs(list) {
     while (root.children.length) { const ch = root.children[0]; disposeTree(ch); root.remove(ch); }
     layers = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()]; root.add(...layers); anchors = {}; meshes = []; glowLights = [];
@@ -461,13 +485,23 @@ episodes/
   document.getElementById("btnResetCam").addEventListener("click", () => selectSeg(st.seg));
   document.getElementById("btnResetFlow").addEventListener("click", () => selectSeg(0));
   const pv = new THREE.Vector3(); let last = performance.now();
+  const elSubBand = document.getElementById("subtitleBand"), elChecklist = document.getElementById("checklistCard"), elChkTotal = document.getElementById("chkTotalBadge"), elChkRows = document.getElementById("checklistRows"), elPinSvg = document.getElementById("pinSvg"), elPinHtml = document.getElementById("pinHtmlLayer");
+  let lastSub = "", lastChkTotal = "", lastChkRows = "", lastPinSvg = "", lastPinHtml = "", lastRecap = false;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const sc = SCENARIOS[st.scen], sg = sc.segments[st.seg];
     if (st.play) { st.el += dt; if (st.el >= st.dur) selectSeg((st.seg + 1) % sc.segments.length); }
-    const p01 = Math.min(1, st.el / st.dur), wds = sg.narration.trim().split(/\s+/), aw = Math.min(wds.length - 1, Math.floor(p01 * wds.length)), s0 = Math.floor(aw / 4) * 4;
-    document.getElementById("subtitleBand").innerHTML = `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>`;
-    const isRecap = st.seg === sc.segments.length - 1, card = document.getElementById("checklistCard"); card.classList.toggle("visible", isRecap);
-    if (isRecap) { const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length)); document.getElementById("chkTotalBadge").textContent = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`; document.getElementById("checklistRows").innerHTML = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${s.headline.replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join(""); }
+    const p01 = Math.min(1, st.el / st.dur), narr = String(sg.narration || "").trim(), wds = narr ? narr.split(/\s+/) : [], aw = wds.length ? Math.min(wds.length - 1, Math.floor(p01 * wds.length)) : -1, s0 = aw >= 0 ? Math.floor(aw / 4) * 4 : 0;
+    const subHtml = wds.length ? `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>` : "";
+    if (subHtml !== lastSub) { elSubBand.innerHTML = subHtml; lastSub = subHtml; }
+    const isRecap = st.seg === sc.segments.length - 1;
+    if (isRecap !== lastRecap) { elChecklist.classList.toggle("visible", isRecap); lastRecap = isRecap; }
+    if (isRecap) {
+      const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length));
+      const totTxt = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`;
+      if (totTxt !== lastChkTotal) { elChkTotal.textContent = totTxt; lastChkTotal = totTxt; }
+      const chkHtml = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${String(s.headline || "").replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join("");
+      if (chkHtml !== lastChkRows) { elChkRows.innerHTML = chkHtml; lastChkRows = chkHtml; }
+    }
     const k = 1 - Math.exp(-dt * 4.5); st.skyC.lerp(st.skyT, k); dirLight.position.lerp(st.sunPosT, k); dirLight.color.lerp(st.sunColT, k); dirLight.intensity += (st.sunIntT - dirLight.intensity) * k; hemiLight.color.lerp(st.hSkyT, k); hemiLight.groundColor.lerp(st.hGndT, k); hemiLight.intensity += (st.hIntT - hemiLight.intensity) * k;
     if (st.theme === "hybrid" || st.theme === "shaded") stageBox.style.background = "#" + st.skyC.getHexString();
     st.glowC += (st.glowT - st.glowC) * k; meshes.forEach((m) => { if (m.userData.glow) { m.userData.sMat.emissive.setHex(0xffc94d); m.userData.sMat.emissiveIntensity = st.glowC * 1.15; } }); glowLights.forEach((pl) => { pl.intensity = (st.theme === "hybrid" || st.theme === "shaded") ? st.glowC * 2.1 : 0; });
@@ -476,7 +510,9 @@ episodes/
     const te = st.expM !== null ? st.expM : (sg.explodeAuto || 0); st.expC += (te - st.expC) * k; layers.forEach((g, i) => { g.position.y = st.expC * ((sc.explodeStepY || [0, 0.5, 1, 1.5])[i] || 0); });
     const rawPins = []; (sg.pins || []).forEach((p) => { const an = anchors[p.key]; if (!an) return; an.getWorldPosition(pv); pv.project(camera); const ax = Math.max(24, Math.min(376, (pv.x * 0.5 + 0.5) * 400)), ay = Math.max(112, Math.min(isRecap ? 465 : 590, (-pv.y * 0.5 + 0.5) * 711)), lx = Math.max(58, Math.min(342, ax + (p.dx || 55))), ly = Math.max(116, Math.min(isRecap ? 465 : 585, ay + (p.dy || -34))); rawPins.push({ ax, ay, lx, ly, text: p.text, primary: p.primary }); });
     const col = st.theme === "blueprint" ? "#38bdf8" : "#1d1b19"; let sm = "", hm = ""; resolvePinCollisions(rawPins, isRecap ? 465 : 585).forEach((q) => { sm += `<circle cx="${q.ax.toFixed(1)}" cy="${q.ay.toFixed(1)}" r="3.2" fill="${col}" /><polyline fill="none" stroke="${col}" stroke-width="1.8" points="${q.ax.toFixed(1)},${q.ay.toFixed(1)} ${((q.ax + q.lx) * 0.5).toFixed(1)},${q.ly.toFixed(1)} ${q.lx.toFixed(1)},${q.ly.toFixed(1)}" />`; hm += `<div class="comp-pin ${q.primary ? "" : "secondary"}" style="left:${((q.lx / 400) * 100).toFixed(1)}%;top:${((q.ly / 711) * 100).toFixed(1)}%;">${q.text}</div>`; });
-    document.getElementById("pinSvg").innerHTML = sm; document.getElementById("pinHtmlLayer").innerHTML = hm; renderer.render(scene, camera); requestAnimationFrame(loop);
+    if (sm !== lastPinSvg) { elPinSvg.innerHTML = sm; lastPinSvg = sm; }
+    if (hm !== lastPinHtml) { elPinHtml.innerHTML = hm; lastPinHtml = hm; }
+    renderer.render(scene, camera); requestAnimationFrame(loop);
   }
   switchScen("pasar_hujan"); st.skyC.copy(st.skyT); requestAnimationFrame(loop);
 </script>
@@ -540,6 +576,7 @@ episodes/
     .atm-headline { font: 900 16.5px/1.15 system-ui, sans-serif; color: #181614; margin-top: 2px; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .atm-subspec { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 700; background: rgba(255,252,247,0.92); color: #1d1b19; border: 1.5px solid #1d1b19; }
     .night-ui .atm-kicker { color: #facc15; } .night-ui .atm-headline { color: #f8fafc; text-shadow: 0 1px 4px rgba(0,0,0,0.65); }
+    .ink-mode.night-ui .atm-kicker { color: #b84422; } .ink-mode.night-ui .atm-headline { color: #181614; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .blueprint-mode .atm-kicker { color: #38bdf8; } .blueprint-mode .atm-headline { color: #f0f9ff; text-shadow: none; }
     .blueprint-mode .atm-subspec { background: rgba(11,25,44,0.92); color: #e0f2fe; border-color: #38bdf8; }
     .atm-status-wrap { position: absolute; top: 14px; right: 12px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
@@ -753,7 +790,16 @@ episodes/
     raw.dispose(); const ext = new THREE.BufferGeometry(); ext.setAttribute("position", new THREE.BufferAttribute(out, 3));
     return new THREE.LineSegments(ext, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.78 }));
   }
-  function disposeTree(grp) { grp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => mt.dispose()); } }); }
+  function disposeTree(grp) {
+    const disposed = new Set();
+    grp.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { if (mt && !disposed.has(mt)) { disposed.add(mt); mt.dispose(); } }); }
+      if (o.userData && o.userData.sMat && !disposed.has(o.userData.sMat)) { disposed.add(o.userData.sMat); o.userData.sMat.dispose(); }
+      if (o.userData && o.userData.iMat && !disposed.has(o.userData.iMat)) { disposed.add(o.userData.iMat); o.userData.iMat.dispose(); }
+      if (o.userData && o.userData.bMat && !disposed.has(o.userData.bMat)) { disposed.add(o.userData.bMat); o.userData.bMat.dispose(); }
+    });
+  }
   function buildObjs(list) {
     while (root.children.length) { const ch = root.children[0]; disposeTree(ch); root.remove(ch); }
     layers = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()]; root.add(...layers); anchors = {}; meshes = []; glowLights = [];
@@ -850,13 +896,23 @@ episodes/
   document.getElementById("btnResetCam").addEventListener("click", () => selectSeg(st.seg));
   document.getElementById("btnResetFlow").addEventListener("click", () => selectSeg(0));
   const pv = new THREE.Vector3(); let last = performance.now();
+  const elSubBand = document.getElementById("subtitleBand"), elChecklist = document.getElementById("checklistCard"), elChkTotal = document.getElementById("chkTotalBadge"), elChkRows = document.getElementById("checklistRows"), elPinSvg = document.getElementById("pinSvg"), elPinHtml = document.getElementById("pinHtmlLayer");
+  let lastSub = "", lastChkTotal = "", lastChkRows = "", lastPinSvg = "", lastPinHtml = "", lastRecap = false;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const sc = SCENARIOS[st.scen], sg = sc.segments[st.seg];
     if (st.play) { st.el += dt; if (st.el >= st.dur) selectSeg((st.seg + 1) % sc.segments.length); }
-    const p01 = Math.min(1, st.el / st.dur), wds = sg.narration.trim().split(/\s+/), aw = Math.min(wds.length - 1, Math.floor(p01 * wds.length)), s0 = Math.floor(aw / 4) * 4;
-    document.getElementById("subtitleBand").innerHTML = `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>`;
-    const isRecap = st.seg === sc.segments.length - 1, card = document.getElementById("checklistCard"); card.classList.toggle("visible", isRecap);
-    if (isRecap) { const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length)); document.getElementById("chkTotalBadge").textContent = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`; document.getElementById("checklistRows").innerHTML = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${s.headline.replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join(""); }
+    const p01 = Math.min(1, st.el / st.dur), narr = String(sg.narration || "").trim(), wds = narr ? narr.split(/\s+/) : [], aw = wds.length ? Math.min(wds.length - 1, Math.floor(p01 * wds.length)) : -1, s0 = aw >= 0 ? Math.floor(aw / 4) * 4 : 0;
+    const subHtml = wds.length ? `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>` : "";
+    if (subHtml !== lastSub) { elSubBand.innerHTML = subHtml; lastSub = subHtml; }
+    const isRecap = st.seg === sc.segments.length - 1;
+    if (isRecap !== lastRecap) { elChecklist.classList.toggle("visible", isRecap); lastRecap = isRecap; }
+    if (isRecap) {
+      const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length));
+      const totTxt = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`;
+      if (totTxt !== lastChkTotal) { elChkTotal.textContent = totTxt; lastChkTotal = totTxt; }
+      const chkHtml = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${String(s.headline || "").replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join("");
+      if (chkHtml !== lastChkRows) { elChkRows.innerHTML = chkHtml; lastChkRows = chkHtml; }
+    }
     const k = 1 - Math.exp(-dt * 4.5); st.skyC.lerp(st.skyT, k); dirLight.position.lerp(st.sunPosT, k); dirLight.color.lerp(st.sunColT, k); dirLight.intensity += (st.sunIntT - dirLight.intensity) * k; hemiLight.color.lerp(st.hSkyT, k); hemiLight.groundColor.lerp(st.hGndT, k); hemiLight.intensity += (st.hIntT - hemiLight.intensity) * k;
     if (st.theme === "hybrid" || st.theme === "shaded") stageBox.style.background = "#" + st.skyC.getHexString();
     st.glowC += (st.glowT - st.glowC) * k; meshes.forEach((m) => { if (m.userData.glow) { m.userData.sMat.emissive.setHex(0xffc94d); m.userData.sMat.emissiveIntensity = st.glowC * 1.15; } }); glowLights.forEach((pl) => { pl.intensity = (st.theme === "hybrid" || st.theme === "shaded") ? st.glowC * 2.1 : 0; });
@@ -865,7 +921,9 @@ episodes/
     const te = st.expM !== null ? st.expM : (sg.explodeAuto || 0); st.expC += (te - st.expC) * k; layers.forEach((g, i) => { g.position.y = st.expC * ((sc.explodeStepY || [0, 0.5, 1, 1.5])[i] || 0); });
     const rawPins = []; (sg.pins || []).forEach((p) => { const an = anchors[p.key]; if (!an) return; an.getWorldPosition(pv); pv.project(camera); const ax = Math.max(24, Math.min(376, (pv.x * 0.5 + 0.5) * 400)), ay = Math.max(112, Math.min(isRecap ? 465 : 590, (-pv.y * 0.5 + 0.5) * 711)), lx = Math.max(58, Math.min(342, ax + (p.dx || 55))), ly = Math.max(116, Math.min(isRecap ? 465 : 585, ay + (p.dy || -34))); rawPins.push({ ax, ay, lx, ly, text: p.text, primary: p.primary }); });
     const col = st.theme === "blueprint" ? "#38bdf8" : "#1d1b19"; let sm = "", hm = ""; resolvePinCollisions(rawPins, isRecap ? 465 : 585).forEach((q) => { sm += `<circle cx="${q.ax.toFixed(1)}" cy="${q.ay.toFixed(1)}" r="3.2" fill="${col}" /><polyline fill="none" stroke="${col}" stroke-width="1.8" points="${q.ax.toFixed(1)},${q.ay.toFixed(1)} ${((q.ax + q.lx) * 0.5).toFixed(1)},${q.ly.toFixed(1)} ${q.lx.toFixed(1)},${q.ly.toFixed(1)}" />`; hm += `<div class="comp-pin ${q.primary ? "" : "secondary"}" style="left:${((q.lx / 400) * 100).toFixed(1)}%;top:${((q.ly / 711) * 100).toFixed(1)}%;">${q.text}</div>`; });
-    document.getElementById("pinSvg").innerHTML = sm; document.getElementById("pinHtmlLayer").innerHTML = hm; renderer.render(scene, camera); requestAnimationFrame(loop);
+    if (sm !== lastPinSvg) { elPinSvg.innerHTML = sm; lastPinSvg = sm; }
+    if (hm !== lastPinHtml) { elPinHtml.innerHTML = hm; lastPinHtml = hm; }
+    renderer.render(scene, camera); requestAnimationFrame(loop);
   }
   switchScen("pasar_hujan"); st.skyC.copy(st.skyT); requestAnimationFrame(loop);
 </script>
@@ -1310,7 +1368,8 @@ worker = (ROOT / "worker.js").read_text("utf-8")
 for ek in ("TELEGRAM_BOT_TOKEN", "WEBHOOK_SECRET", "GITHUB_PAT", "GITHUB_REPO", "ALLOWED_CHAT_IDS"):
     check(f"env.{ek}" in worker, f"worker.js punya env.{ek}", f"worker.js kurang env.{ek}")
 bundle = (ROOT / "repo_bundle.md").read_text("utf-8")
-check("## 02jadikancerita-3d/repo_bundle.md" not in bundle and "## 02jadikancerita-3d/runner.sh" not in bundle, "repo_bundle.md bebas rekursi/runner", "repo_bundle.md memuat diri sendiri/runner.sh")
+b_lines = {ln.strip() for ln in bundle.splitlines()}
+check("## 02jadikancerita-3d/repo_bundle.md" not in b_lines and "## 02jadikancerita-3d/runner.sh" not in b_lines, "repo_bundle.md bebas rekursi/runner", "repo_bundle.md memuat diri sendiri/runner.sh")
 
 if ".ink-mode.night-ui" not in idx_html: warns.append("Kontras Ink+Malam: .ink-mode.night-ui belum di-override di index.html (teks putih/kuning di atas krem #f3eee4 pada babak 4-5).")
 if "sg.narration.trim()" in idx_js: warns.append("JSON Kustom: sg.narration.trim() belum memakai fallback (sg.narration || '').")

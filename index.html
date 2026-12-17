@@ -27,6 +27,7 @@
     .atm-headline { font: 900 16.5px/1.15 system-ui, sans-serif; color: #181614; margin-top: 2px; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .atm-subspec { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 700; background: rgba(255,252,247,0.92); color: #1d1b19; border: 1.5px solid #1d1b19; }
     .night-ui .atm-kicker { color: #facc15; } .night-ui .atm-headline { color: #f8fafc; text-shadow: 0 1px 4px rgba(0,0,0,0.65); }
+    .ink-mode.night-ui .atm-kicker { color: #b84422; } .ink-mode.night-ui .atm-headline { color: #181614; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .blueprint-mode .atm-kicker { color: #38bdf8; } .blueprint-mode .atm-headline { color: #f0f9ff; text-shadow: none; }
     .blueprint-mode .atm-subspec { background: rgba(11,25,44,0.92); color: #e0f2fe; border-color: #38bdf8; }
     .atm-status-wrap { position: absolute; top: 14px; right: 12px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
@@ -240,7 +241,16 @@
     raw.dispose(); const ext = new THREE.BufferGeometry(); ext.setAttribute("position", new THREE.BufferAttribute(out, 3));
     return new THREE.LineSegments(ext, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.78 }));
   }
-  function disposeTree(grp) { grp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => mt.dispose()); } }); }
+  function disposeTree(grp) {
+    const disposed = new Set();
+    grp.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { if (mt && !disposed.has(mt)) { disposed.add(mt); mt.dispose(); } }); }
+      if (o.userData && o.userData.sMat && !disposed.has(o.userData.sMat)) { disposed.add(o.userData.sMat); o.userData.sMat.dispose(); }
+      if (o.userData && o.userData.iMat && !disposed.has(o.userData.iMat)) { disposed.add(o.userData.iMat); o.userData.iMat.dispose(); }
+      if (o.userData && o.userData.bMat && !disposed.has(o.userData.bMat)) { disposed.add(o.userData.bMat); o.userData.bMat.dispose(); }
+    });
+  }
   function buildObjs(list) {
     while (root.children.length) { const ch = root.children[0]; disposeTree(ch); root.remove(ch); }
     layers = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()]; root.add(...layers); anchors = {}; meshes = []; glowLights = [];
@@ -337,13 +347,23 @@
   document.getElementById("btnResetCam").addEventListener("click", () => selectSeg(st.seg));
   document.getElementById("btnResetFlow").addEventListener("click", () => selectSeg(0));
   const pv = new THREE.Vector3(); let last = performance.now();
+  const elSubBand = document.getElementById("subtitleBand"), elChecklist = document.getElementById("checklistCard"), elChkTotal = document.getElementById("chkTotalBadge"), elChkRows = document.getElementById("checklistRows"), elPinSvg = document.getElementById("pinSvg"), elPinHtml = document.getElementById("pinHtmlLayer");
+  let lastSub = "", lastChkTotal = "", lastChkRows = "", lastPinSvg = "", lastPinHtml = "", lastRecap = false;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const sc = SCENARIOS[st.scen], sg = sc.segments[st.seg];
     if (st.play) { st.el += dt; if (st.el >= st.dur) selectSeg((st.seg + 1) % sc.segments.length); }
-    const p01 = Math.min(1, st.el / st.dur), wds = sg.narration.trim().split(/\s+/), aw = Math.min(wds.length - 1, Math.floor(p01 * wds.length)), s0 = Math.floor(aw / 4) * 4;
-    document.getElementById("subtitleBand").innerHTML = `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>`;
-    const isRecap = st.seg === sc.segments.length - 1, card = document.getElementById("checklistCard"); card.classList.toggle("visible", isRecap);
-    if (isRecap) { const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length)); document.getElementById("chkTotalBadge").textContent = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`; document.getElementById("checklistRows").innerHTML = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${s.headline.replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join(""); }
+    const p01 = Math.min(1, st.el / st.dur), narr = String(sg.narration || "").trim(), wds = narr ? narr.split(/\s+/) : [], aw = wds.length ? Math.min(wds.length - 1, Math.floor(p01 * wds.length)) : -1, s0 = aw >= 0 ? Math.floor(aw / 4) * 4 : 0;
+    const subHtml = wds.length ? `<div class="sub-line">${wds.slice(s0, s0 + 4).map((w, i) => `<span class="sub-pill ${s0 + i === aw ? "active" : ""}">${w}</span>`).join("")}</div>` : "";
+    if (subHtml !== lastSub) { elSubBand.innerHTML = subHtml; lastSub = subHtml; }
+    const isRecap = st.seg === sc.segments.length - 1;
+    if (isRecap !== lastRecap) { elChecklist.classList.toggle("visible", isRecap); lastRecap = isRecap; }
+    if (isRecap) {
+      const ar = Math.min(sc.segments.length - 1, Math.floor(p01 * sc.segments.length));
+      const totTxt = sc.mode === "budget" ? `TOTAL ${fmtJt(st.bud)}` : `TOTAL ${st.bud} DETIK`;
+      if (totTxt !== lastChkTotal) { elChkTotal.textContent = totTxt; lastChkTotal = totTxt; }
+      const chkHtml = sc.segments.map((s, i) => `<div class="chk-row ${i === ar ? "active" : ""}"><span><span class="chk-num">${i + 1}</span>${String(s.headline || "").replace(/^\d+\.\s*/, "")}</span><span class="mono">${sc.mode === "budget" ? fmtJt(st.bud * (s.pct || 0.2)) : (s.timeLabel || "")}</span></div>`).join("");
+      if (chkHtml !== lastChkRows) { elChkRows.innerHTML = chkHtml; lastChkRows = chkHtml; }
+    }
     const k = 1 - Math.exp(-dt * 4.5); st.skyC.lerp(st.skyT, k); dirLight.position.lerp(st.sunPosT, k); dirLight.color.lerp(st.sunColT, k); dirLight.intensity += (st.sunIntT - dirLight.intensity) * k; hemiLight.color.lerp(st.hSkyT, k); hemiLight.groundColor.lerp(st.hGndT, k); hemiLight.intensity += (st.hIntT - hemiLight.intensity) * k;
     if (st.theme === "hybrid" || st.theme === "shaded") stageBox.style.background = "#" + st.skyC.getHexString();
     st.glowC += (st.glowT - st.glowC) * k; meshes.forEach((m) => { if (m.userData.glow) { m.userData.sMat.emissive.setHex(0xffc94d); m.userData.sMat.emissiveIntensity = st.glowC * 1.15; } }); glowLights.forEach((pl) => { pl.intensity = (st.theme === "hybrid" || st.theme === "shaded") ? st.glowC * 2.1 : 0; });
@@ -352,7 +372,9 @@
     const te = st.expM !== null ? st.expM : (sg.explodeAuto || 0); st.expC += (te - st.expC) * k; layers.forEach((g, i) => { g.position.y = st.expC * ((sc.explodeStepY || [0, 0.5, 1, 1.5])[i] || 0); });
     const rawPins = []; (sg.pins || []).forEach((p) => { const an = anchors[p.key]; if (!an) return; an.getWorldPosition(pv); pv.project(camera); const ax = Math.max(24, Math.min(376, (pv.x * 0.5 + 0.5) * 400)), ay = Math.max(112, Math.min(isRecap ? 465 : 590, (-pv.y * 0.5 + 0.5) * 711)), lx = Math.max(58, Math.min(342, ax + (p.dx || 55))), ly = Math.max(116, Math.min(isRecap ? 465 : 585, ay + (p.dy || -34))); rawPins.push({ ax, ay, lx, ly, text: p.text, primary: p.primary }); });
     const col = st.theme === "blueprint" ? "#38bdf8" : "#1d1b19"; let sm = "", hm = ""; resolvePinCollisions(rawPins, isRecap ? 465 : 585).forEach((q) => { sm += `<circle cx="${q.ax.toFixed(1)}" cy="${q.ay.toFixed(1)}" r="3.2" fill="${col}" /><polyline fill="none" stroke="${col}" stroke-width="1.8" points="${q.ax.toFixed(1)},${q.ay.toFixed(1)} ${((q.ax + q.lx) * 0.5).toFixed(1)},${q.ly.toFixed(1)} ${q.lx.toFixed(1)},${q.ly.toFixed(1)}" />`; hm += `<div class="comp-pin ${q.primary ? "" : "secondary"}" style="left:${((q.lx / 400) * 100).toFixed(1)}%;top:${((q.ly / 711) * 100).toFixed(1)}%;">${q.text}</div>`; });
-    document.getElementById("pinSvg").innerHTML = sm; document.getElementById("pinHtmlLayer").innerHTML = hm; renderer.render(scene, camera); requestAnimationFrame(loop);
+    if (sm !== lastPinSvg) { elPinSvg.innerHTML = sm; lastPinSvg = sm; }
+    if (hm !== lastPinHtml) { elPinHtml.innerHTML = hm; lastPinHtml = hm; }
+    renderer.render(scene, camera); requestAnimationFrame(loop);
   }
   switchScen("pasar_hujan"); st.skyC.copy(st.skyT); requestAnimationFrame(loop);
 </script>
