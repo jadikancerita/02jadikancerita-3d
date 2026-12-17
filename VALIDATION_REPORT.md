@@ -1,9 +1,10 @@
 # VALIDATION REPORT — TAHAP 5 (`02jadikancerita-3d`)
 
-- **PASS:** 62 | **WARN:** 2 | **FAIL:** 0
+- **PASS:** 62 | **WARN:** 3 | **FAIL:** 0
 - **Uji Chrome Android:** Belum dijalankan (dijadwalkan di Tahap 6).
 
 ## Peringatan Audit (Tindak Lanjut Tahap 7)
+- Memori WebGL: disposeTree() belum melepas sMat/iMat/bMat tidak aktif di userData.
 - Worker /vo: memerlukan branch 'state' saat pipeline diaktifkan nanti.
 - Arsip reference/Unified_AAPE_v2.1.html tanpa listener resize & toggle .act tema (index.html sudah ada).
 
@@ -33,13 +34,13 @@
 - scripts/preflight.sh hanya memuat guard battery1persen
 - index.html == master-base/index.html
 - Modul ES ada: index.html
-- Semua 43 DOM ID cocok: index.html
+- Semua 50 DOM ID cocok: index.html
 - Sintaks ES module valid: index.html
 - Modul ES ada: reference/Unified_AAPE_v2.1.html
 - Semua 45 DOM ID cocok: reference/Unified_AAPE_v2.1.html
 - Sintaks ES module valid: reference/Unified_AAPE_v2.1.html
 - Blok preset ada: pasar_hujan
-- Pin 3D preset pasar_hujan cocok (8)
+- Pin 3D preset pasar_hujan cocok (10)
 - Layer preset pasar_hujan valid (1-4)
 - Total pct pasar_hujan = 1.00 (5 babak)
 - Phase pasar_hujan valid
