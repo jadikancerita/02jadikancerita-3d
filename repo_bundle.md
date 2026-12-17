@@ -966,6 +966,42 @@ episodes/
     ]
   };
   
+  const RUMAH_45_PRESET = {
+    id: 'rumah45', mode: 'story',
+    panelTitle: 'Rumah Minimalis 1 Lantai (Uji 7 Bagian)',
+    kicker: 'CONTOH OPSI A · TAMPAK DEPAN',
+    unitNote: 'Acuan foto 45-min-1024x1024.jpg · LT/KT/KM contoh',
+    frustumSize: 8.6, shadowBound: 6.5, explodeStepY: [0, 0.35, 0.72, 1.15],
+    budgets: [{ val: 78, title: '78s', sub: 'Santai 7 Bagian' }], defaultBudget: 78,
+    objects: [
+      { layer: 1, type: 'box', size: [4.6, 0.14, 3.6], pos: [0, -0.07, 0], color: '#c8c3ba', pin: 'utama' },
+      { layer: 1, type: 'box', size: [2.1, 0.08, 1.3], pos: [-1.15, 0.04, 1.1], color: '#5c8248' },
+      { layer: 1, type: 'box', size: [1.9, 0.05, 2.2], pos: [1.25, 0.03, 0.65], color: '#d4cfc5', pin: 'carport' },
+      { layer: 2, type: 'box', size: [2.5, 1.65, 2.1], pos: [-0.95, 0.88, -0.55], color: '#d7cfc2' },
+      { layer: 2, type: 'box', size: [1.85, 1.45, 1.85], pos: [1.22, 0.78, -0.68], color: '#cfc6b8' },
+      { layer: 2, type: 'box', size: [0.58, 1.18, 0.06], pos: [-0.35, 0.66, 0.51], color: '#242220' },
+      { layer: 2, type: 'box', size: [1.05, 1.12, 0.05], pos: [-1.35, 0.66, 0.51], color: '#fde047', glowNight: true },
+      { layer: 2, type: 'box', size: [0.34, 0.82, 0.05], pos: [0.85, 0.78, 0.26], color: '#fde047', glowNight: true },
+      { layer: 2, type: 'box', size: [0.34, 0.82, 0.05], pos: [1.58, 0.78, 0.26], color: '#fde047', glowNight: true },
+      { layer: 3, type: 'box', size: [2.72, 0.34, 2.32], pos: [-0.95, 1.82, -0.55], color: '#3b3733' },
+      { layer: 3, type: 'box', size: [2.75, 0.14, 1.65], pos: [-0.95, 2.16, -0.55], color: '#475569', rot: [0.22, 0, 0] },
+      { layer: 3, type: 'box', size: [2.05, 0.12, 1.45], pos: [1.22, 1.72, -0.68], color: '#475569', rot: [0.18, 0, 0] },
+      { layer: 4, type: 'box', size: [2.05, 0.08, 1.65], pos: [1.22, 1.38, 0.78], color: '#262320' },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-1.45, 1.56, 0.62], color: '#fef08a', glowNight: true },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-0.95, 1.56, 0.62], color: '#fef08a', glowNight: true },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-0.45, 1.56, 0.62], color: '#fef08a', glowNight: true }
+    ],
+    segments: [
+      { shortBtn: '1. Lega', headline: '1. Depan Bersih, Pulang Jadi Lega', shortSpec: '1 Lantai · Minimalis Modern', timeLabel: '0–7 dtk', phase: 'pagi', smartTags: '{{SHOT:UTUH_DEPAN}} {{WAKTU:PAGI}}', narration: 'Kalau depan rumah sebersih ini... pulang kerja capek, rasanya langsung lega, ya?', pins: [{ key: 'utama', text: '1 Lantai', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '2. Ukuran', headline: '2. Ukuran Lahan & Posisi', shortSpec: 'LT 72 m² · 6×12 m (contoh)', timeLabel: '7–19 dtk', phase: 'pagi', smartTags: '{{SHOT:ATAS_SERONG}}', narration: 'Coba lihat ukurannya. Model satu lantai begini pas di lahan kecil, kira-kira enam kali dua belas meter. Parkir mobil beratap di kanan, pijakan taman di kiri.', pins: [{ key: 'utama', text: 'LT 72 m² · 6×12 m*', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '3. Teras', headline: '3. Teras Kayu yang Teduh', shortSpec: 'Menjorok · 3 lampu plafon', timeLabel: '19–33 dtk', phase: 'siang', smartTags: '{{SHOT:GESER_KIRI}}', narration: 'Masuk ke teras kayu ini. Bagian teras dibuat agak menjorok ke dalam, jadi teduh waktu panas dan nggak gampang tempias hujan. Tiga lampu kecil di atasnya bikin suasana hangat.', pins: [{ key: 'utama', text: 'Teras Teduh', dx: -48, dy: -32, primary: true }] },
+      { shortBtn: '4. Kaca', headline: '4. Pintu Kaca 3 Panel', shortSpec: 'Cahaya alami siang hari', timeLabel: '33–43 dtk', phase: 'siang', smartTags: '{{SHOT:GESER_KIRI}}', narration: 'Di sebelahnya ada pintu kaca besar... biar cahaya luar masuk lega tanpa harus terus menyalakan lampu di siang hari.', pins: [{ key: 'utama', text: 'Pintu Kaca Besar', dx: -48, dy: -32, primary: true }] },
+      { shortBtn: '5. Atap', headline: '5. Atap 2 Tingkat Miring', shortSpec: 'Air hujan turun lebih cepat', timeLabel: '43–55 dtk', phase: 'sore', smartTags: '{{SHOT:ATAS_SERONG}}', narration: 'Kalau kita intip sedikit dari atas... atapnya dua tingkat miring. Air hujan turun lebih cepat, dan bentuk rumah nggak terlihat datar seperti kotak.', pins: [{ key: 'utama', text: 'Atap 2 Tingkat', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '6. Malam', headline: '6. Lampu Hangat Sore ke Malam', shortSpec: 'Adem di mata saat malam', timeLabel: '55–66 dtk', phase: 'malam_lampu', smartTags: '{{WAKTU:MALAM}} {{LAMPU:ON}}', narration: 'Pas sore berganti malam... tinggal nyalakan lampu teras dan cahaya dari dalam jendela. Warna dinding kremnya terasa adem di mata.', pins: [{ key: 'utama', text: 'Lampu Hangat', dx: -48, dy: -34, primary: true }] },
+      { shortBtn: '7. Rekap', headline: '7. 2 KT · 1 KM · 1 Carport', shortSpec: 'Taman depan tetap lega', timeLabel: '66–78 dtk', phase: 'rekap', smartTags: '{{SHOT:MUNDUR_UTUH}}', narration: 'Rumah begini muat dua kamar, satu kamar mandi, satu parkir mobil, dan masih ada taman hijau di depan. Menurut kamu... teras kayunya atau area parkirnya yang paling enak?', pins: [{ key: 'utama', text: '2 KT · 1 KM*', dx: -52, dy: -34, primary: true }, { key: 'carport', text: '1 Carport', dx: 54, dy: -22 }] }
+    ]
+  };
+
   const SCENARIOS = {
     warung: {
       id: 'warung',
@@ -1144,7 +1180,8 @@ episodes/
     },
 
     pasar_hujan: PASAR_HUJAN_PRESET,
-    hayalan: HAYALAN_PRESET
+    hayalan: HAYALAN_PRESET,
+    rumah45: RUMAH_45_PRESET
   };
 
   // =========================================================
@@ -2487,9 +2524,44 @@ episodes/
     } catch (e) {}
   }
 
+  function parseSmartTags(rawText) {
+    const out = { text: String(rawText || ''), phase: null, cam: null, explodeAuto: null, pins: [], glowBoost: null };
+    const re = /\{\{([^}]+)\}\}/g;
+    let m;
+    while ((m = re.exec(out.text)) !== null) {
+      const tok = m[1].trim();
+      const parts = tok.split(':');
+      const key = (parts[0] || '').toUpperCase();
+      const val = (parts[1] || '').toUpperCase();
+      const arg = parts.slice(2).join(':').replace(/^["']|["']$/g, '').trim();
+      if (key === 'WAKTU') {
+        const map = { PAGI: 'pagi', SIANG: 'siang', SORE: 'sore', MALAM: 'malam_lampu', REKAP: 'rekap' };
+        if (map[val]) out.phase = map[val];
+      } else if (key === 'LAMPU') {
+        out.glowBoost = (val === 'ON' ? 1.5 : 0.0);
+      } else if (key === 'BEDAH') {
+        out.explodeAuto = (val === 'LAPIS' ? 0.45 : val === 'ATAP' ? 0.28 : 0.0);
+      } else if (key === 'SHOT') {
+        const cams = {
+          UTUH_DEPAN:  { pos: [4.2, 3.6, 8.2], target: [0, 0.85, 0], zoom: 1.04 },
+          ATAS_SERONG: { pos: [5.6, 5.4, 7.6], target: [0, 0.7, 0], zoom: 0.98 },
+          GESER_KIRI:  { pos: [-2.8, 3.2, 7.8], target: [-0.9, 0.85, 0.2], zoom: 1.18 },
+          GESER_KANAN: { pos: [5.2, 3.4, 7.2], target: [0.9, 0.85, 0.2], zoom: 1.15 },
+          MUNDUR_UTUH: { pos: [5.8, 4.8, 8.8], target: [0, 0.85, 0], zoom: 0.92 }
+        };
+        if (cams[val]) out.cam = cams[val];
+      } else if (key === 'PIN' && arg) {
+        out.pins.push({ key: val === 'DUKUNG' ? 'carport' : 'utama', text: arg, dx: val === 'DUKUNG' ? 54 : -48, dy: val === 'DUKUNG' ? -22 : -34, primary: val !== 'DUKUNG' });
+      }
+    }
+    out.text = out.text.replace(re, '').replace(/\s{2,}/g, ' ').trim();
+    return out;
+  }
+
   function selectSegment(idx, shouldSpeak = true) {
     const scen = SCENARIOS[state.scenarioKey]; state.segIdx = idx; state.segElapsed = 0; state.speechWordIdx = -1; state.manualExplode = null;
-    const seg = scen.segments[idx], pk = seg.phase || (idx === 4 ? 'rekap' : idx === 3 ? 'malam_lampu' : idx === 2 ? 'sore' : idx === 1 ? 'siang' : 'pagi');
+    const seg = scen.segments[idx], smart = parseSmartTags(seg.smartTags || seg.narration || '');
+    const pk = smart.phase || seg.phase || (idx === scen.segments.length - 1 ? 'rekap' : idx === scen.segments.length - 2 ? 'malam_lampu' : idx === 2 ? 'sore' : idx === 1 ? 'siang' : 'pagi');
     const ph = LIGHT_PHASES[pk] || LIGHT_PHASES.pagi;
     state.atmo = ph.atmo; state.glowT = ph.glow; state.skyT.set(ph.sky); state.sunPosT.set(...ph.sunPos); state.sunColT.set(ph.sunCol); state.sunIntT = ph.sunInt; state.hSkyT.set(ph.hSky); state.hGndT.set(ph.hGnd); state.hIntT = ph.hInt;
     stageBox.classList.toggle('night-ui', pk === 'malam_lampu' || pk === 'rekap');
@@ -2504,9 +2576,10 @@ episodes/
       btn.className = `seg-btn py-1.5 px-1 rounded-xl text-[9.5px] leading-tight border cursor-pointer ${act ? 'bg-[#facc15] text-[#1d1b19] font-extrabold border-[#facc15]' : 'bg-[#292521] text-[#d6cfc4] font-bold border-[#3d3731]'}`;
     });
     updateAllRabUI();
-    const c = seg.cam || { pos: [7, 5.5, 7], target: [0, 1, 0], zoom: 1.0 };
+    const c = smart.cam || seg.cam || { pos: [7, 5.5, 7], target: [0, 1, 0], zoom: 1.0 };
+    if (smart.glowBoost !== null) state.glowT = smart.glowBoost;
     st.goal.pos.set(...c.pos); st.goal.target.set(...c.target); st.goal.zoom = c.zoom; state.camAnimating = true;
-    if (shouldSpeak) speakIndonesian(seg.narration || seg.headline || '', idx);
+    if (shouldSpeak) speakIndonesian(smart.text || seg.narration || seg.headline || '', idx);
   }
   function applyVisualTheme(theme) {
     state.visualTheme = theme; const isHyb = theme === 'hybrid', isSh = theme === 'shaded', isInk = theme === 'ink', isBp = theme === 'blueprint';
@@ -2582,6 +2655,8 @@ episodes/
       buildCustomScenario(PASAR_HUJAN_PRESET);
     } else if (key === 'hayalan') {
       buildCustomScenario(HAYALAN_PRESET);
+    } else if (key === 'rumah45') {
+      buildCustomScenario(RUMAH_45_PRESET);
     } else if (key === 'custom' && customPayload) {
       buildCustomScenario(customPayload);
     }
@@ -2744,7 +2819,7 @@ episodes/
     }
 
     const progress01 = Math.min(1, state.segElapsed / state.segDuration);
-    renderKaraokeSubtitle(seg.narration, progress01);
+    renderKaraokeSubtitle(parseSmartTags(seg.narration || '').text, progress01);
     renderChecklistCard(progress01);
 
     const lerpK = 1 - Math.exp(-dt * 4.8);
@@ -3636,6 +3711,42 @@ episodes/
     ]
   };
   
+  const RUMAH_45_PRESET = {
+    id: 'rumah45', mode: 'story',
+    panelTitle: 'Rumah Minimalis 1 Lantai (Uji 7 Bagian)',
+    kicker: 'CONTOH OPSI A · TAMPAK DEPAN',
+    unitNote: 'Acuan foto 45-min-1024x1024.jpg · LT/KT/KM contoh',
+    frustumSize: 8.6, shadowBound: 6.5, explodeStepY: [0, 0.35, 0.72, 1.15],
+    budgets: [{ val: 78, title: '78s', sub: 'Santai 7 Bagian' }], defaultBudget: 78,
+    objects: [
+      { layer: 1, type: 'box', size: [4.6, 0.14, 3.6], pos: [0, -0.07, 0], color: '#c8c3ba', pin: 'utama' },
+      { layer: 1, type: 'box', size: [2.1, 0.08, 1.3], pos: [-1.15, 0.04, 1.1], color: '#5c8248' },
+      { layer: 1, type: 'box', size: [1.9, 0.05, 2.2], pos: [1.25, 0.03, 0.65], color: '#d4cfc5', pin: 'carport' },
+      { layer: 2, type: 'box', size: [2.5, 1.65, 2.1], pos: [-0.95, 0.88, -0.55], color: '#d7cfc2' },
+      { layer: 2, type: 'box', size: [1.85, 1.45, 1.85], pos: [1.22, 0.78, -0.68], color: '#cfc6b8' },
+      { layer: 2, type: 'box', size: [0.58, 1.18, 0.06], pos: [-0.35, 0.66, 0.51], color: '#242220' },
+      { layer: 2, type: 'box', size: [1.05, 1.12, 0.05], pos: [-1.35, 0.66, 0.51], color: '#fde047', glowNight: true },
+      { layer: 2, type: 'box', size: [0.34, 0.82, 0.05], pos: [0.85, 0.78, 0.26], color: '#fde047', glowNight: true },
+      { layer: 2, type: 'box', size: [0.34, 0.82, 0.05], pos: [1.58, 0.78, 0.26], color: '#fde047', glowNight: true },
+      { layer: 3, type: 'box', size: [2.72, 0.34, 2.32], pos: [-0.95, 1.82, -0.55], color: '#3b3733' },
+      { layer: 3, type: 'box', size: [2.75, 0.14, 1.65], pos: [-0.95, 2.16, -0.55], color: '#475569', rot: [0.22, 0, 0] },
+      { layer: 3, type: 'box', size: [2.05, 0.12, 1.45], pos: [1.22, 1.72, -0.68], color: '#475569', rot: [0.18, 0, 0] },
+      { layer: 4, type: 'box', size: [2.05, 0.08, 1.65], pos: [1.22, 1.38, 0.78], color: '#262320' },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-1.45, 1.56, 0.62], color: '#fef08a', glowNight: true },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-0.95, 1.56, 0.62], color: '#fef08a', glowNight: true },
+      { layer: 4, type: 'sph', size: [0.07], pos: [-0.45, 1.56, 0.62], color: '#fef08a', glowNight: true }
+    ],
+    segments: [
+      { shortBtn: '1. Lega', headline: '1. Depan Bersih, Pulang Jadi Lega', shortSpec: '1 Lantai · Minimalis Modern', timeLabel: '0–7 dtk', phase: 'pagi', smartTags: '{{SHOT:UTUH_DEPAN}} {{WAKTU:PAGI}}', narration: 'Kalau depan rumah sebersih ini... pulang kerja capek, rasanya langsung lega, ya?', pins: [{ key: 'utama', text: '1 Lantai', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '2. Ukuran', headline: '2. Ukuran Lahan & Posisi', shortSpec: 'LT 72 m² · 6×12 m (contoh)', timeLabel: '7–19 dtk', phase: 'pagi', smartTags: '{{SHOT:ATAS_SERONG}}', narration: 'Coba lihat ukurannya. Model satu lantai begini pas di lahan kecil, kira-kira enam kali dua belas meter. Parkir mobil beratap di kanan, pijakan taman di kiri.', pins: [{ key: 'utama', text: 'LT 72 m² · 6×12 m*', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '3. Teras', headline: '3. Teras Kayu yang Teduh', shortSpec: 'Menjorok · 3 lampu plafon', timeLabel: '19–33 dtk', phase: 'siang', smartTags: '{{SHOT:GESER_KIRI}}', narration: 'Masuk ke teras kayu ini. Bagian teras dibuat agak menjorok ke dalam, jadi teduh waktu panas dan nggak gampang tempias hujan. Tiga lampu kecil di atasnya bikin suasana hangat.', pins: [{ key: 'utama', text: 'Teras Teduh', dx: -48, dy: -32, primary: true }] },
+      { shortBtn: '4. Kaca', headline: '4. Pintu Kaca 3 Panel', shortSpec: 'Cahaya alami siang hari', timeLabel: '33–43 dtk', phase: 'siang', smartTags: '{{SHOT:GESER_KIRI}}', narration: 'Di sebelahnya ada pintu kaca besar... biar cahaya luar masuk lega tanpa harus terus menyalakan lampu di siang hari.', pins: [{ key: 'utama', text: 'Pintu Kaca Besar', dx: -48, dy: -32, primary: true }] },
+      { shortBtn: '5. Atap', headline: '5. Atap 2 Tingkat Miring', shortSpec: 'Air hujan turun lebih cepat', timeLabel: '43–55 dtk', phase: 'sore', smartTags: '{{SHOT:ATAS_SERONG}}', narration: 'Kalau kita intip sedikit dari atas... atapnya dua tingkat miring. Air hujan turun lebih cepat, dan bentuk rumah nggak terlihat datar seperti kotak.', pins: [{ key: 'utama', text: 'Atap 2 Tingkat', dx: -48, dy: -36, primary: true }] },
+      { shortBtn: '6. Malam', headline: '6. Lampu Hangat Sore ke Malam', shortSpec: 'Adem di mata saat malam', timeLabel: '55–66 dtk', phase: 'malam_lampu', smartTags: '{{WAKTU:MALAM}} {{LAMPU:ON}}', narration: 'Pas sore berganti malam... tinggal nyalakan lampu teras dan cahaya dari dalam jendela. Warna dinding kremnya terasa adem di mata.', pins: [{ key: 'utama', text: 'Lampu Hangat', dx: -48, dy: -34, primary: true }] },
+      { shortBtn: '7. Rekap', headline: '7. 2 KT · 1 KM · 1 Carport', shortSpec: 'Taman depan tetap lega', timeLabel: '66–78 dtk', phase: 'rekap', smartTags: '{{SHOT:MUNDUR_UTUH}}', narration: 'Rumah begini muat dua kamar, satu kamar mandi, satu parkir mobil, dan masih ada taman hijau di depan. Menurut kamu... teras kayunya atau area parkirnya yang paling enak?', pins: [{ key: 'utama', text: '2 KT · 1 KM*', dx: -52, dy: -34, primary: true }, { key: 'carport', text: '1 Carport', dx: 54, dy: -22 }] }
+    ]
+  };
+
   const SCENARIOS = {
     warung: {
       id: 'warung',
@@ -3814,7 +3925,8 @@ episodes/
     },
 
     pasar_hujan: PASAR_HUJAN_PRESET,
-    hayalan: HAYALAN_PRESET
+    hayalan: HAYALAN_PRESET,
+    rumah45: RUMAH_45_PRESET
   };
 
   // =========================================================
@@ -5157,9 +5269,44 @@ episodes/
     } catch (e) {}
   }
 
+  function parseSmartTags(rawText) {
+    const out = { text: String(rawText || ''), phase: null, cam: null, explodeAuto: null, pins: [], glowBoost: null };
+    const re = /\{\{([^}]+)\}\}/g;
+    let m;
+    while ((m = re.exec(out.text)) !== null) {
+      const tok = m[1].trim();
+      const parts = tok.split(':');
+      const key = (parts[0] || '').toUpperCase();
+      const val = (parts[1] || '').toUpperCase();
+      const arg = parts.slice(2).join(':').replace(/^["']|["']$/g, '').trim();
+      if (key === 'WAKTU') {
+        const map = { PAGI: 'pagi', SIANG: 'siang', SORE: 'sore', MALAM: 'malam_lampu', REKAP: 'rekap' };
+        if (map[val]) out.phase = map[val];
+      } else if (key === 'LAMPU') {
+        out.glowBoost = (val === 'ON' ? 1.5 : 0.0);
+      } else if (key === 'BEDAH') {
+        out.explodeAuto = (val === 'LAPIS' ? 0.45 : val === 'ATAP' ? 0.28 : 0.0);
+      } else if (key === 'SHOT') {
+        const cams = {
+          UTUH_DEPAN:  { pos: [4.2, 3.6, 8.2], target: [0, 0.85, 0], zoom: 1.04 },
+          ATAS_SERONG: { pos: [5.6, 5.4, 7.6], target: [0, 0.7, 0], zoom: 0.98 },
+          GESER_KIRI:  { pos: [-2.8, 3.2, 7.8], target: [-0.9, 0.85, 0.2], zoom: 1.18 },
+          GESER_KANAN: { pos: [5.2, 3.4, 7.2], target: [0.9, 0.85, 0.2], zoom: 1.15 },
+          MUNDUR_UTUH: { pos: [5.8, 4.8, 8.8], target: [0, 0.85, 0], zoom: 0.92 }
+        };
+        if (cams[val]) out.cam = cams[val];
+      } else if (key === 'PIN' && arg) {
+        out.pins.push({ key: val === 'DUKUNG' ? 'carport' : 'utama', text: arg, dx: val === 'DUKUNG' ? 54 : -48, dy: val === 'DUKUNG' ? -22 : -34, primary: val !== 'DUKUNG' });
+      }
+    }
+    out.text = out.text.replace(re, '').replace(/\s{2,}/g, ' ').trim();
+    return out;
+  }
+
   function selectSegment(idx, shouldSpeak = true) {
     const scen = SCENARIOS[state.scenarioKey]; state.segIdx = idx; state.segElapsed = 0; state.speechWordIdx = -1; state.manualExplode = null;
-    const seg = scen.segments[idx], pk = seg.phase || (idx === 4 ? 'rekap' : idx === 3 ? 'malam_lampu' : idx === 2 ? 'sore' : idx === 1 ? 'siang' : 'pagi');
+    const seg = scen.segments[idx], smart = parseSmartTags(seg.smartTags || seg.narration || '');
+    const pk = smart.phase || seg.phase || (idx === scen.segments.length - 1 ? 'rekap' : idx === scen.segments.length - 2 ? 'malam_lampu' : idx === 2 ? 'sore' : idx === 1 ? 'siang' : 'pagi');
     const ph = LIGHT_PHASES[pk] || LIGHT_PHASES.pagi;
     state.atmo = ph.atmo; state.glowT = ph.glow; state.skyT.set(ph.sky); state.sunPosT.set(...ph.sunPos); state.sunColT.set(ph.sunCol); state.sunIntT = ph.sunInt; state.hSkyT.set(ph.hSky); state.hGndT.set(ph.hGnd); state.hIntT = ph.hInt;
     stageBox.classList.toggle('night-ui', pk === 'malam_lampu' || pk === 'rekap');
@@ -5174,9 +5321,10 @@ episodes/
       btn.className = `seg-btn py-1.5 px-1 rounded-xl text-[9.5px] leading-tight border cursor-pointer ${act ? 'bg-[#facc15] text-[#1d1b19] font-extrabold border-[#facc15]' : 'bg-[#292521] text-[#d6cfc4] font-bold border-[#3d3731]'}`;
     });
     updateAllRabUI();
-    const c = seg.cam || { pos: [7, 5.5, 7], target: [0, 1, 0], zoom: 1.0 };
+    const c = smart.cam || seg.cam || { pos: [7, 5.5, 7], target: [0, 1, 0], zoom: 1.0 };
+    if (smart.glowBoost !== null) state.glowT = smart.glowBoost;
     st.goal.pos.set(...c.pos); st.goal.target.set(...c.target); st.goal.zoom = c.zoom; state.camAnimating = true;
-    if (shouldSpeak) speakIndonesian(seg.narration || seg.headline || '', idx);
+    if (shouldSpeak) speakIndonesian(smart.text || seg.narration || seg.headline || '', idx);
   }
   function applyVisualTheme(theme) {
     state.visualTheme = theme; const isHyb = theme === 'hybrid', isSh = theme === 'shaded', isInk = theme === 'ink', isBp = theme === 'blueprint';
@@ -5252,6 +5400,8 @@ episodes/
       buildCustomScenario(PASAR_HUJAN_PRESET);
     } else if (key === 'hayalan') {
       buildCustomScenario(HAYALAN_PRESET);
+    } else if (key === 'rumah45') {
+      buildCustomScenario(RUMAH_45_PRESET);
     } else if (key === 'custom' && customPayload) {
       buildCustomScenario(customPayload);
     }
@@ -5414,7 +5564,7 @@ episodes/
     }
 
     const progress01 = Math.min(1, state.segElapsed / state.segDuration);
-    renderKaraokeSubtitle(seg.narration, progress01);
+    renderKaraokeSubtitle(parseSmartTags(seg.narration || '').text, progress01);
     renderChecklistCard(progress01);
 
     const lerpK = 1 - Math.exp(-dt * 4.8);
